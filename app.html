@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convertir y comprimir imágenes y vídeos sin subirlos | Bare</title>
+<meta name="description" content="App gratuita para convertir, comprimir y borrar metadatos de fotos y vídeos en tu navegador. HEIC, AVIF, WebP, MP4, MOV y más.">
+<!-- CAMBIA EL DOMINIO: sustituye https://vercel.app por el tuyo -->
+<link rel="canonical" href="https://vercel.app/app">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#FAF9F6">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Bare">
+<meta property="og:title" content="Convertir y comprimir imágenes y vídeos sin subirlos | Bare">
+<meta property="og:description" content="App gratuita para convertir, comprimir y borrar metadatos de fotos y vídeos en tu navegador. HEIC, AVIF, WebP, MP4, MOV y más.">
+<meta property="og:url" content="https://vercel.app/app">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='6' fill='%23141413'/%3E%3Crect x='11' y='11' width='10' height='10' rx='2' fill='%23FAF9F6'/%3E%3C/svg%3E">
+<link rel="preload" href="/assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body class="app">
+<aside class="side">
+  <a class="logo" href="/"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="6" fill="currentColor"/><rect x="11" y="11" width="10" height="10" rx="2" fill="#FAF9F6"/></svg>Bare</a>
+  <nav aria-label="Secciones">
+    <a href="#imagenes" data-tab="imagenes"><i data-lucide="image"></i>Imágenes</a>
+    <a href="#videos" data-tab="videos"><i data-lucide="video"></i>Vídeos</a>
+    <a href="/" class="info"><i data-lucide="book-open"></i>Cómo funciona</a>
+  </nav>
+  <p class="status"><span class="dot" aria-hidden="true"></span>100 % Local · Sin servidores</p>
+</aside>
+<main>
+  <noscript><p class="warn">Bare necesita JavaScript para procesar tus archivos en el navegador.</p></noscript>
+  <p class="sr" id="live" role="status"></p>
+
+  <section id="imagenes-panel" aria-labelledby="t-img">
+    <h1 id="t-img">Imágenes</h1>
+    <div class="work">
+      <div class="stage">
+        <div class="drop">
+          <i data-lucide="image-plus"></i>
+          <strong>Suelta aquí tus imágenes</strong>
+          <p>También puedes pegarlas con Ctrl+V o ⌘+V</p>
+          <button type="button" class="btn"><i data-lucide="upload"></i>Elegir imágenes</button>
+          <input type="file" accept="image/*,.heic,.heif,.tif,.tiff,.svg,.avif,.ico" multiple hidden>
+          <p class="chips">JPG, PNG, WebP, AVIF, HEIC, TIFF, SVG, GIF, BMP, ICO</p>
+        </div>
+        <p class="drop-note" role="alert"></p>
+        <div class="results" hidden>
+          <div class="results-head"><h2>Tus archivos</h2><button type="button" class="btn ghost sm clear">Vaciar</button></div>
+          <ul class="list"></ul>
+        </div>
+      </div>
+      <div class="settings">
+        <label>Formato de salida<select id="iformat"><option value="webp">WebP</option><option value="jpeg">JPEG</option><option value="png">PNG</option><option value="avif">AVIF</option><option value="gif">GIF</option><option value="tiff">TIFF</option><option value="bmp">BMP</option><option value="ico">ICO (icono)</option><option value="pdf">PDF</option></select></label>
+        <label><span class="row">Calidad<output id="iqout" for="iq">85 %</output></span><input type="range" id="iq" min="10" max="100" value="85"></label>
+        <label>Lado más largo<select id="isize"><option value="0">Original</option><option value="4096">4096 px</option><option value="2048">2048 px</option><option value="1280">1280 px</option><option value="800">800 px</option></select></label>
+        <p class="always"><span class="track" aria-hidden="true"></span>Los metadatos y la ubicación se eliminan siempre</p>
+      </div>
+    </div>
+    <div class="dock" role="region" aria-label="Descargar todo" hidden><span class="dock-info"></span><button type="button" class="btn zip"><i data-lucide="archive"></i>Descargar ZIP</button></div>
+  </section>
+
+  <section id="videos-panel" aria-labelledby="t-vid" hidden>
+    <h1 id="t-vid">Vídeos</h1>
+    <p class="warn" id="vsupport" hidden>Este navegador no puede codificar vídeo. Actualízalo o usa Chrome o Edge.</p>
+    <div class="work">
+      <div class="stage">
+        <div class="drop">
+          <i data-lucide="film"></i>
+          <strong>Suelta aquí tus vídeos</strong>
+          <p>Elige los ajustes y después pulsa Convertir</p>
+          <button type="button" class="btn"><i data-lucide="upload"></i>Elegir vídeos</button>
+          <input type="file" accept="video/*,.mkv,.ts,.m2ts,.mov" multiple hidden>
+          <p class="chips">MP4, MOV, WebM, MKV, TS</p>
+        </div>
+        <p class="drop-note" role="alert"></p>
+        <div class="results" hidden>
+          <div class="results-head"><h2>Tus archivos</h2><button type="button" class="btn ghost sm clear">Vaciar</button></div>
+          <ul class="list"></ul>
+        </div>
+      </div>
+      <div class="settings">
+        <label>Formato de salida<select id="vformat"><option value="mp4">MP4</option><option value="webm">WebM</option><option value="mov">MOV</option><option value="mkv">MKV</option><option value="gif">GIF animado</option><option value="wav">Solo audio (WAV)</option></select></label>
+        <label>Qué hacer<select id="vmode"><option value="clean">Solo limpiar</option><option value="compress">Comprimir</option></select></label>
+        <label>Calidad<select id="vquality"><option value="high">Alta</option><option value="medium">Media</option><option value="low">Baja</option></select></label>
+        <label>Resolución<select id="vheight"><option value="0">Original</option><option value="1080">1080p</option><option value="720">720p</option><option value="480">480p</option></select></label>
+        <label class="check"><input type="checkbox" id="vmute">Quitar el sonido</label>
+        <p class="hint" id="vhint"></p>
+        <button type="button" class="btn" id="vgo" disabled><i data-lucide="play"></i>Convertir</button>
+        <button type="button" class="btn ghost" id="vstop" hidden><i data-lucide="square"></i>Cancelar</button>
+        <p class="always"><span class="track" aria-hidden="true"></span>Los metadatos y la ubicación se eliminan siempre</p>
+      </div>
+    </div>
+    <div class="dock" role="region" aria-label="Descargar todo" hidden><span class="dock-info"></span><button type="button" class="btn zip"><i data-lucide="archive"></i>Descargar ZIP</button></div>
+  </section>
+</main>
+<script type="module" src="/assets/js/app.js"></script>
+</body>
+</html>

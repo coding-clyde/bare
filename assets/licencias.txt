@@ -1,0 +1,6 @@
+Bare usa estos componentes de código abierto:
+- Mediabunny (MPL-2.0) https://github.com/Vanilagy/mediabunny
+- heic-to y libheif (LGPL-3.0) https://github.com/hoppergee/heic-to
+- jSquash AVIF y WebP (Apache-2.0) https://github.com/jamsinclair/jSquash
+- UTIF2 (MIT), gifenc (MIT), JSZip (MIT), Lucide (ISC)
+- Tipografías Plus Jakarta Sans, Inter y JetBrains Mono (SIL OFL 1.1)

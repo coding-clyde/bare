@@ -1,0 +1,5 @@
+# CAMBIA EL DOMINIO en la línea Sitemap si no usas https://vercel.app
+User-agent: *
+Allow: /
+
+Sitemap: https://vercel.app/sitemap.xml

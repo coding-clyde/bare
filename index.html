@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bare — Convierte, comprime y elimina metadatos EXIF de tus fotos gratis</title>
+<meta name="description" content="Convierte y comprime imágenes y vídeos y borra EXIF y ubicación GPS. Todo ocurre en tu navegador, sin subir archivos. Gratis y sin registro.">
+<!-- CAMBIA EL DOMINIO: sustituye https://vercel.app por el tuyo -->
+<link rel="canonical" href="https://vercel.app/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#FAF9F6">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Bare">
+<meta property="og:title" content="Bare — Convierte, comprime y elimina metadatos EXIF de tus fotos gratis">
+<meta property="og:description" content="Convierte y comprime imágenes y vídeos y borra EXIF y ubicación GPS. Todo ocurre en tu navegador, sin subir archivos. Gratis y sin registro.">
+<meta property="og:url" content="https://vercel.app/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='6' fill='%23141413'/%3E%3Crect x='11' y='11' width='10' height='10' rx='2' fill='%23FAF9F6'/%3E%3C/svg%3E">
+<link rel="preload" href="/assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Bare",
+ "url": "https://vercel.app/app",
+ "description": "Conversor, compresor y limpiador de metadatos de imágenes y vídeos que funciona en el navegador.",
+ "applicationCategory": "MultimediaApplication",
+ "operatingSystem": "Any",
+ "browserRequirements": "Requiere JavaScript. El vídeo requiere WebCodecs.",
+ "inLanguage": "es",
+ "isAccessibleForFree": true,
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "EUR"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "¿Qué son los datos EXIF?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Es información que la cámara o el móvil guarda dentro de la foto: modelo del dispositivo, ajustes, fecha y hora y, si la ubicación está activada, las coordenadas GPS. No se ve en la imagen, pero quien reciba el archivo original puede leerla."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Cómo borro la ubicación GPS de una foto?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Abre la app de Bare, arrastra la foto y descarga la copia nueva. Bare redibuja los píxeles en tu navegador y crea un archivo sin EXIF. Tu original no cambia, así que comparte la copia."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Puedo borrar la ubicación de un vídeo?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sí. En la sección Vídeos elige «Solo limpiar». Bare crea un archivo nuevo sin ubicación, fecha, título ni carátulas y, si el formato lo permite, sin recomprimir la imagen."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Qué ventajas tiene el formato WebP?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "WebP suele pesar menos que JPG o PNG con una calidad visual parecida, admite transparencia y lo muestran los navegadores actuales. Para imprimir o para programas antiguos, JPG sigue siendo lo más compatible."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Mis archivos se suben a algún servidor?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. La conversión y la compresión ocurren en tu dispositivo. La política de seguridad de la web solo permite conexiones con su propio dominio, desde donde se descarga el programa."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Se pierde calidad al comprimir?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "En WebP, JPEG, AVIF y en la compresión de vídeo, sí, algo: cuanto más bajas la calidad, menos pesa el archivo. PNG, TIFF y BMP no pierden calidad, pero pesan más."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Por qué a veces el archivo nuevo pesa más?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ocurre al pasar una foto a un formato sin pérdida, o al volver a guardar un archivo que ya estaba muy comprimido. Bare muestra la diferencia real para que puedas elegir otra opción."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body class="landing">
+<nav class="top wrap" aria-label="Principal">
+  <a class="logo" href="/"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="6" fill="currentColor"/><rect x="11" y="11" width="10" height="10" rx="2" fill="#FAF9F6"/></svg>Bare</a>
+  <div class="links"><a href="/app#imagenes">Imágenes</a><a href="/app#videos">Vídeos</a><a href="#preguntas">Preguntas</a></div>
+  <a class="btn sm" href="/app">Abrir la app</a>
+</nav>
+<main>
+  <header class="hero wrap">
+    <div>
+      <h1>Tus imágenes al desnudo. Sin peso extra, sin rastros.</h1>
+      <p class="lead">Convierte, comprime y limpia fotos y vídeos sin que salgan de tu dispositivo.</p>
+      <p class="cta"><a class="btn" href="/app">Abrir la app</a><span>Gratis y sin registro</span></p>
+    </div>
+    <figure class="demo" id="demo">
+      <div class="photo"><svg class="scene" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="400" height="400" fill="#BFD6DE"/><circle cx="292" cy="112" r="44" fill="#F6E7B0"/>
+<path d="M0 232 92 156l66 52 80-94 90 100 72-46v232H0Z" fill="#7F9A93"/>
+<path d="M0 270c70-36 130-28 196-4s130 14 204-26v160H0Z" fill="#4C6B55"/>
+<path d="M0 322c90-22 150 8 230 6s120-28 170-22v94H0Z" fill="#31493A"/>
+<path d="M188 400c4-34 38-48 30-70-6-16-34-22-14-40l14 2c-16 16 16 22 24 40 10 28-20 40-14 68Z" fill="#D9CBA6"/></svg><ul aria-label="Datos que puede llevar una foto"><li class="tag" style="left:5%;top:9%"><span>GPS</span>40.41678, -3.70379</li><li class="tag" style="left:52%;top:18%"><span>Dispositivo</span>Teléfono Modelo X</li><li class="tag" style="left:8%;top:37%"><span>Fecha</span>14 ago 2026, 19:42</li><li class="tag" style="left:68%;top:46%"><span>Altitud</span>667 m</li><li class="tag" style="left:24%;top:63%"><span>Objetivo</span>26 mm, f/1.8</li><li class="tag" style="left:50%;top:79%"><span>Editado con</span>Editor de ejemplo</li></ul></div>
+      <figcaption>
+        <label for="peel">Desliza para desnudar esta foto de ejemplo</label>
+        <input type="range" id="peel" min="0" max="100" value="0">
+        <output id="left" for="peel">6 datos ocultos</output>
+      </figcaption>
+    </figure>
+  </header>
+
+  <section class="wrap" aria-labelledby="t-todo">
+    <h2 id="t-todo">Todo lo que hace Bare</h2>
+    <div class="bento">
+      <article class="card c4">
+        <h3>Quita lo que tu foto cuenta de ti</h3>
+        <p>Ubicación, cámara, fecha y ajustes se quedan fuera de la copia.</p>
+        <dl class="exif" aria-label="Ejemplo de metadatos eliminados">
+          <div><dt>GPS</dt><dd class="gone">40.41678, -3.70379</dd></div>
+          <div><dt>Cámara</dt><dd class="gone">Teléfono Modelo X</dd></div>
+          <div><dt>Fecha</dt><dd class="gone">2026:08:14 19:42:07</dd></div>
+          <div><dt>Píxeles</dt><dd>4032 × 3024</dd></div>
+        </dl>
+      </article>
+      <article class="card c2 dark">
+        <h3>Menos peso</h3>
+        <p>Ajusta la calidad y mira el resultado real de cada archivo.</p>
+        <p class="big" aria-label="Ejemplo: de 2,4 MB a 310 KB"><s>2.4 MB</s><b>310 KB</b><small>Cifras de ejemplo</small></p>
+      </article>
+      <article class="card c3">
+        <h3>Por lotes</h3>
+        <p>Suelta muchos archivos a la vez y descárgalos juntos en un ZIP.</p>
+      </article>
+      <article class="card c3">
+        <h3>Pega y listo</h3>
+        <p>Copia una captura y pulsa Ctrl+V o ⌘+V en la app.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="t-formatos">
+    <h2 id="t-formatos">Formatos</h2>
+    <div class="two">
+      <div><h3>Imágenes</h3><dl class="spec"><div><dt>Entrada</dt><dd>JPG, PNG, WebP, AVIF, GIF, BMP, TIFF, SVG, ICO y HEIC (fotos de iPhone)</dd></div><div><dt>Salida</dt><dd>WebP, JPEG, PNG, AVIF, GIF, TIFF, BMP, ICO y PDF</dd></div><div><dt>Ajustes</dt><dd>Calidad y tamaño máximo</dd></div></dl><a class="btn ghost" href="/app#imagenes">Convertir imágenes</a></div>
+      <div><h3>Vídeos</h3><dl class="spec"><div><dt>Entrada</dt><dd>MP4, MOV, WebM, MKV y TS</dd></div><div><dt>Salida</dt><dd>MP4, WebM, MOV, MKV, GIF y audio WAV</dd></div><div><dt>Ajustes</dt><dd>Limpiar o comprimir, resolución y sonido</dd></div></dl><a class="btn ghost" href="/app#videos">Convertir vídeos</a></div>
+    </div>
+  </section>
+
+  <section class="wrap split" aria-labelledby="t-video">
+    <h2 id="t-video">Los vídeos también guardan dónde estabas</h2>
+    <div>
+      <p><strong>Solo limpiar</strong> crea una copia sin metadatos y conserva la imagen tal cual cuando el formato lo permite. Suele tardar poco.</p>
+      <p><strong>Comprimir</strong> vuelve a codificar el vídeo para que pese menos. Usa el codificador de tu equipo, así que la velocidad depende de él.</p>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="t-pasos">
+    <h2 id="t-pasos">Cómo se usa</h2>
+    <ol class="steps">
+      <li><h3>Suelta tus archivos</h3><p>Arrástralos, elígelos o pégalos.</p></li>
+      <li><h3>Elige la salida</h3><p>Formato, calidad y tamaño.</p></li>
+      <li><h3>Descarga la copia limpia</h3><p>Una a una o todas en un ZIP.</p></li>
+    </ol>
+  </section>
+
+  <section class="band" id="privacidad" aria-labelledby="t-priv">
+    <div class="wrap split">
+      <h2 id="t-priv">Nada sale de tu dispositivo</h2>
+      <div>
+        <p>El programa se descarga a tu navegador y trabaja allí. La política de seguridad de la web solo permite conexiones con su propio dominio.</p>
+        <p>Puedes comprobarlo: abre las herramientas del navegador, entra en la pestaña Red y convierte un archivo. No verás ninguna subida.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap split" aria-labelledby="t-lim">
+    <h2 id="t-lim">Lo que conviene saber</h2>
+    <ul class="limits">
+      <li>Bare limpia metadatos. Lo que se ve en la imagen, como una matrícula o un cartel, sigue ahí.</li>
+      <li>De un GIF animado convertido como imagen sale solo el primer fotograma.</li>
+      <li>El vídeo necesita un navegador actual. Chrome y Edge son los que más formatos codifican.</li>
+      <li>Los vídeos muy grandes pueden agotar la memoria, sobre todo en el móvil.</li>
+    </ul>
+  </section>
+
+  <section class="wrap split" id="preguntas" aria-labelledby="t-faq">
+    <h2 id="t-faq">Preguntas frecuentes</h2>
+    <div>
+      <details><summary>¿Qué son los datos EXIF?</summary><p>Es información que la cámara o el móvil guarda dentro de la foto: modelo del dispositivo, ajustes, fecha y hora y, si la ubicación está activada, las coordenadas GPS. No se ve en la imagen, pero quien reciba el archivo original puede leerla.</p></details>
+      <details><summary>¿Cómo borro la ubicación GPS de una foto?</summary><p>Abre la app de Bare, arrastra la foto y descarga la copia nueva. Bare redibuja los píxeles en tu navegador y crea un archivo sin EXIF. Tu original no cambia, así que comparte la copia.</p></details>
+      <details><summary>¿Puedo borrar la ubicación de un vídeo?</summary><p>Sí. En la sección Vídeos elige «Solo limpiar». Bare crea un archivo nuevo sin ubicación, fecha, título ni carátulas y, si el formato lo permite, sin recomprimir la imagen.</p></details>
+      <details><summary>¿Qué ventajas tiene el formato WebP?</summary><p>WebP suele pesar menos que JPG o PNG con una calidad visual parecida, admite transparencia y lo muestran los navegadores actuales. Para imprimir o para programas antiguos, JPG sigue siendo lo más compatible.</p></details>
+      <details><summary>¿Mis archivos se suben a algún servidor?</summary><p>No. La conversión y la compresión ocurren en tu dispositivo. La política de seguridad de la web solo permite conexiones con su propio dominio, desde donde se descarga el programa.</p></details>
+      <details><summary>¿Se pierde calidad al comprimir?</summary><p>En WebP, JPEG, AVIF y en la compresión de vídeo, sí, algo: cuanto más bajas la calidad, menos pesa el archivo. PNG, TIFF y BMP no pierden calidad, pero pesan más.</p></details>
+      <details><summary>¿Por qué a veces el archivo nuevo pesa más?</summary><p>Ocurre al pasar una foto a un formato sin pérdida, o al volver a guardar un archivo que ya estaba muy comprimido. Bare muestra la diferencia real para que puedas elegir otra opción.</p></details>
+    </div>
+  </section>
+
+  <section class="wrap closing">
+    <h2>Antes de compartir, desnúdalo.</h2>
+    <a class="btn" href="/app">Abrir la app</a>
+  </section>
+</main>
+<footer class="wrap"><span>Bare</span><a href="/assets/licencias.txt">Licencias</a></footer>
+<script type="module" src="/assets/js/landing.js"></script>
+</body>
+</html>
